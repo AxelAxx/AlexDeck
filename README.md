@@ -23,7 +23,7 @@ Mix a voice with Claude: it asks about the song, prepares the take, looks for th
 
 **5 cards** · first version · in English, answers in your language
 
-[See a song step by step](decks/fl-studio/README.md#a-song-in-six-steps) · [How it connects to FL over MCP](decks/fl-studio/README.md#how-claude-connects-to-fl-studio) · [Set it up](decks/fl-studio/README.md#setup)
+[Watch the 2-minute video](decks/fl-studio/README.md#watch-it-in-two-minutes) · [See a song step by step](decks/fl-studio/README.md#a-song-in-six-steps) · [How it connects to FL over MCP](decks/fl-studio/README.md#how-claude-connects-to-fl-studio) · [Set it up](decks/fl-studio/README.md#setup)
 
 ### [SecAudit →](decks/secaudit/README.md)
 

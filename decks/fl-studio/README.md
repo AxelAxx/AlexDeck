@@ -11,7 +11,13 @@ Five skills that take a recorded voice, prepare it for a vocal chain and move it
 
 > **Status: first version.** The voice meter is tested. The skills have not been used on a full song yet. `fl-mixer` comes from a skill already in use.
 
-**On this page:** [The cards](#the-cards) · [A song in six steps](#a-song-in-six-steps) · [How it connects](#how-claude-connects-to-fl-studio) · [Setup](#setup) · [Use it](#use-it) · [Make it yours](#make-it-yours) · [Limits](#limits)
+**On this page:** [Video](#watch-it-in-two-minutes) · [The cards](#the-cards) · [A song in six steps](#a-song-in-six-steps) · [How it connects](#how-claude-connects-to-fl-studio) · [Setup](#setup) · [Use it](#use-it) · [Make it yours](#make-it-yours) · [Limits](#limits)
+
+## Watch it in two minutes
+
+[![Play the two-minute video: how the five skills work together in FL Studio](../../docs/assets/video-fl-studio.webp)](../../docs/assets/video-fl-studio.mp4)
+
+English narration (synthetic voice) with captions. The answers and changes on screen are examples, not results from a real song.
 
 ## The cards
 
