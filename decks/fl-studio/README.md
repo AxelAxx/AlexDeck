@@ -17,7 +17,7 @@ Five skills that take a recorded voice, prepare it for a vocal chain and move it
 
 [![Play the two-minute video: how the five skills work together in FL Studio](../../docs/assets/video-fl-studio.webp)](../../docs/assets/video-fl-studio.mp4)
 
-English narration (synthetic voice) with captions. The answers and changes on screen are examples, not results from a real song.
+English narration (synthetic voice) with captions. The answers and changes on screen are examples, not results from a real song. If it does not play in the page, [download it](../../docs/assets/video-fl-studio.mp4?raw=true) (8 MB).
 
 ## The cards
 
