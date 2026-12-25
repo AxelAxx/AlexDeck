@@ -49,7 +49,7 @@ This installs the cards for Claude Code, in `~/.claude/skills/`. It never replac
 
 ## Your data stays yours
 
-The cards are general. What belongs to one person (a voice profile, plugin settings, a project's tracks) goes in a `personal/` folder that git ignores. Each card that needs one brings empty templates in `personal-ejemplo/`.
+The cards are templates: you add your own values. What belongs to one person (a voice profile, plugin settings, a project's tracks) goes in a `personal/` folder that git ignores. Each card that needs one brings empty templates in `personal-ejemplo/`.
 
 ## Add a deck
 

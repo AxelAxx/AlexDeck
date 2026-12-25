@@ -6,9 +6,12 @@ Five skills that take a recorded voice, prepare it for a vocal chain and move it
 
 ![FL Studio deck: five cards to prep and mix a voice](../../docs/assets/deck-fl-studio.webp)
 
+> [!IMPORTANT]
+> **This is a template. It comes with no voice profile and no chain settings.** You add your own mic, voice, plugins and mixer tracks before you mix. See [Make it yours](#make-it-yours).
+
 > **Status: first version.** The voice meter is tested. The skills have not been used on a full song yet. `fl-mixer` comes from a skill already in use.
 
-**On this page:** [The cards](#the-cards) · [A song in six steps](#a-song-in-six-steps) · [How it connects](#how-claude-connects-to-fl-studio) · [Setup](#setup) · [Use it](#use-it) · [Limits](#limits)
+**On this page:** [The cards](#the-cards) · [A song in six steps](#a-song-in-six-steps) · [How it connects](#how-claude-connects-to-fl-studio) · [Setup](#setup) · [Use it](#use-it) · [Make it yours](#make-it-yours) · [Limits](#limits)
 
 ## The cards
 
@@ -109,15 +112,16 @@ You need Windows, FL Studio and Claude Desktop. Python 3.10+ is only for the voi
    | Output | `FLStudioMCP TX` | | 42 |
    | Output | `FLStudioMCP RX` | | none, it must show `---` |
 
-4. **Add the skills.** For Claude Code, run this in the repo folder:
+4. **Add your values.** In each skill that has a `personal-ejemplo/` folder, copy it to `personal/` and fill it in. [Make it yours](#make-it-yours) lists what goes where.
+5. **Add the skills.** For Claude Code, run this in the repo folder:
 
    ```powershell
    .\install.ps1 -Name fl-studio
    ```
 
    For claude.ai and Cowork, upload each skill folder as a ZIP to your Claude account.
-5. **Open things in order:** loopMIDI, then the server if it runs as a daemon, then Claude Desktop and FL Studio.
-6. **Check it.** Ask Claude to connect to FL. The ping must answer `READY`.
+6. **Open things in order:** loopMIDI, then the server if it runs as a daemon, then Claude Desktop and FL Studio.
+7. **Check it.** Ask Claude to connect to FL. The ping must answer `READY`.
 
 <details>
 <summary><b>It does not answer READY</b></summary>
@@ -143,9 +147,9 @@ Start with `mix-engineer`, or just say what you want:
 | "I want the voice to feel like this song" | `vocal-target`, on a copy of the template |
 | "What is on the vocal channel?" | `fl-mixer` |
 
-### Make it yours
+## Make it yours
 
-The instructions are general. What belongs to one voice goes in a `personal/` folder inside each skill:
+The instructions are general and the templates are empty. What belongs to one voice goes in a `personal/` folder inside each skill:
 
 | Skill | You fill in |
 |---|---|
@@ -159,6 +163,8 @@ Copy `personal-ejemplo/` to `personal/` in each skill and fill it in, or let Cla
 ```
 python scripts/voice_profile.py build personal/perfil_cadena.json --role principal --mic "YOUR MIC" take.wav
 ```
+
+Once installed, edit the `personal/` folder of the installed copy: updates keep that one. On claude.ai and Cowork, upload the ZIP again after a change.
 
 ## Limits
 
