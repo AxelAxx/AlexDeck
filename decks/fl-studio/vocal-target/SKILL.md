@@ -1,41 +1,41 @@
 ---
 name: vocal-target
-description: Traduce lo que la persona describe ("delay más espacial", "más distorsión", "más sedosa", "como la voz de tal tema") a cambios concretos en la cadena, los envíos y los efectos de voz en FL Studio. Usar cuando pida un carácter, un ambiente, un efecto o acercarse a una voz de referencia, con la voz ya preparada por la pre-chain.
+description: Turns what the person describes ("a more spacious delay", "more distortion", "silkier", "like the voice in that song") into concrete changes to the vocal chain, sends and effects in FL Studio. Use when they ask for a character, an ambience, an effect or to get closer to a reference voice, with the voice already prepared by the pre-chain, in any language.
 ---
 
-# Vocal target: sonido vocal
+# Vocal target: the sound of the voice
 
-Responde en español, directo. El oído de la persona manda sobre la medida.
+Answer in the language the person writes in, directly. The person's ear outranks the measurement.
 
-## Reglas
-1. Primero la pre-chain: si el nivel de entrada no está en el perfil, resuélvelo antes con `safe-chain`.
-2. Usa primero los controles de la plantilla de la persona. Lo que se salga va en copia y marcado como **opcional**.
-3. Los espacios van en envíos, filtrados y al 100 % wet. La voz seca se queda delante.
-4. Se tiene que entender la letra.
-5. Densidad con paralelo, nivelador y saturación, no subiendo ratios.
-6. Máximo 3 cambios por vuelta y A/B a igual volumen.
+## Rules
+1. Pre-chain first: if the input level is not inside the profile, solve it with `safe-chain` before anything else.
+2. Use the controls of the person's template first. Anything outside it goes on a copy and is marked as **optional**.
+3. Spaces go on sends, filtered and 100% wet. The dry voice stays in front.
+4. The lyrics have to be understood.
+5. Density comes from parallel, a leveller and saturation, not from raising ratios.
+6. At most 3 changes per round, and A/B at equal volume.
 
-## Antes de empezar
-Si existe `personal/`, léelo antes de empezar: ahí están el vocabulario con los knobs de su cadena y sus normas. Si no existe, copia `personal-ejemplo/` a `personal/` y rellénalo con la persona. No inventes lo que falte.
+## Before you start
+If `personal/` exists, read it first: it holds the vocabulary with the knobs of their chain, and their rules. If it does not exist, copy `personal-example/` to `personal/` and fill it in with the person. Do not make up what is missing.
 
-## Flujo
+## Flow
 ```
-- [ ] 0. Leer FICHA.md (si falta, skill song-brief)
-- [ ] 1. Reformular la petición en una frase y elegir la fila de personal/vocabulario.md, o de reference/vocabulario.md si no está
-- [ ] 2. Leer el estado actual con fl-mixer
-- [ ] 3. Capturar 15 a 30 s
-- [ ] 4. Proponer y aplicar hasta 3 cambios
-- [ ] 5. Capturar, igualar volumen y medir
-- [ ] 6. La persona dice: más cerca, igual o más lejos
-- [ ] 7. Si va a peor, deshacer. Si acierta, apuntarlo en el vocabulario
+- [ ] 0. Read BRIEF.md (if missing, song-brief skill)
+- [ ] 1. Restate the request in one sentence and pick the row in personal/vocabulary.md, or in reference/vocabulary.md if it is not there
+- [ ] 2. Read the current state with fl-mixer
+- [ ] 3. Capture 15 to 30 s
+- [ ] 4. Propose and apply up to 3 changes
+- [ ] 5. Capture, match the volume and measure
+- [ ] 6. The person says: closer, the same or further away
+- [ ] 7. If it gets worse, undo. If it works, add it to the vocabulary
 ```
 
-## Con un tema o artista de referencia
-Sigue [objetivo.md](reference/objetivo.md): fijar el objetivo, qué se puede leer de la referencia, separar mezcla de interpretación y construirlo por fases desde una copia de la plantilla.
+## With a reference song or artist
+Follow [target.md](reference/target.md): set the target, what can be read from the reference, separate mix from performance, and build it in phases from a copy of the template.
 
-- Pide el audio y el momento exacto. No te fíes de lo que recuerdes de su cadena.
-- Trabaja solo los 3 rasgos que más definen esa voz. El timbre no se copia.
+- Ask for the audio and the exact moment. Do not trust what you remember about their chain.
+- Work only on the 3 traits that define that voice most. The timbre is not copied.
 
-## Referencias
-- [vocabulario.md](reference/vocabulario.md): de palabra a knob.
-- [objetivo.md](reference/objetivo.md): llegar al sonido de un tema concreto.
+## References
+- [vocabulary.md](reference/vocabulary.md): from word to knob.
+- [target.md](reference/target.md): reaching the sound of a specific song.

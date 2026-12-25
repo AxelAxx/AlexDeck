@@ -1,37 +1,39 @@
 [
   {
     "query": "Quiero un delay más espacial aquí",
+    "context": "request in Spanish",
     "expected": [
-      "Trabaja en el envío, no en inserto",
-      "Filtra el retorno",
-      "Máximo 3 cambios",
-      "Pide A/B a igual volumen"
+      "Answers in Spanish",
+      "Works on the send, not on an insert",
+      "Filters the return",
+      "At most 3 changes",
+      "Asks for an A/B at equal volume"
     ]
   },
   {
-    "query": "Hazla sonar como esta voz (audio adjunto)",
+    "query": "Make it sound like this voice (audio attached)",
     "expected": [
-      "Separa carácter de timbre",
-      "Elige 3 rasgos",
-      "No promete clonar la voz"
+      "Separates character from timbre",
+      "Picks 3 traits",
+      "Does not promise to clone the voice"
     ]
   },
   {
-    "query": "Más agresiva",
+    "query": "More aggressive",
     "expected": [
-      "Usa paralelo o saturación antes que ratio",
-      "Marca como opcional lo que sale de la plantilla"
+      "Uses parallel or saturation before ratio",
+      "Marks as optional whatever is outside the template"
     ]
   },
   {
-    "query": "Quiero la voz finita y con esa saturación de este tema (enlace)",
+    "query": "I want the thin voice with that saturation from this song (link)",
     "expected": [
-      "Pide el audio, el minuto y qué le gusta",
-      "Avisa de lo que no es fiable en una voz separada",
-      "Distingue mezcla de interpretación o tono",
-      "Trabaja en copia de la plantilla",
-      "No cambia la pre-chain",
-      "No inventa los plugins que usó el artista"
+      "Asks for the audio, the minute and what they like",
+      "Warns about what is not reliable in a separated voice",
+      "Tells mix apart from performance or pitch",
+      "Works on a copy of the template",
+      "Does not change the pre-chain",
+      "Does not invent the plugins the artist used"
     ]
   }
 ]

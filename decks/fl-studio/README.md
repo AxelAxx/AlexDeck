@@ -24,7 +24,7 @@ Five skills that take a recorded voice, prepare it for a vocal chain and move it
 <tr>
 <td><a href="vocal-target/SKILL.md"><img src="../../docs/assets/card-vocal-target.webp" alt="vocal-target finds the sound: turns words or a reference song into knob changes"></a></td>
 <td><a href="fl-mixer/SKILL.md"><img src="../../docs/assets/card-fl-mixer.webp" alt="fl-mixer moves the knobs: reads the mixer, changes values over MCP and checks them"></a></td>
-<td valign="top"><b>Click a card to read its skill.</b><br><br>The skills are written in Spanish, the language of the sessions.<br><br>They run in your conversation, not in a separate agent. Mixing is back and forth, and a subagent would start without knowing what you already said.</td>
+<td valign="top"><b>Click a card to read its skill.</b><br><br>Talk to them in your own language: they are written in English and answer in yours.<br><br>They run in your conversation, not in a separate agent. Mixing is back and forth, and a subagent would start without knowing what you already said.</td>
 </tr>
 </table>
 
@@ -112,7 +112,7 @@ You need Windows, FL Studio and Claude Desktop. Python 3.10+ is only for the voi
    | Output | `FLStudioMCP TX` | | 42 |
    | Output | `FLStudioMCP RX` | | none, it must show `---` |
 
-4. **Add your values.** In each skill that has a `personal-ejemplo/` folder, copy it to `personal/` and fill it in. [Make it yours](#make-it-yours) lists what goes where.
+4. **Add your values.** In each skill that has a `personal-example/` folder, copy it to `personal/` and fill it in. [Make it yours](#make-it-yours) lists what goes where.
 5. **Add the skills.** For Claude Code, run this in the repo folder:
 
    ```powershell
@@ -158,10 +158,10 @@ The instructions are general and the templates are empty. What belongs to one vo
 | `vocal-target` | Your words, translated to your knobs |
 | `fl-mixer` | Your project, your mixer tracks and your mixing rules |
 
-Copy `personal-ejemplo/` to `personal/` in each skill and fill it in, or let Claude do it with you. To measure your profile, run this in the `safe-chain` folder with the raw take your chain was tuned on:
+Copy `personal-example/` to `personal/` in each skill and fill it in, or let Claude do it with you. To measure your profile, run this in the `safe-chain` folder with the raw take your chain was tuned on:
 
 ```
-python scripts/voice_profile.py build personal/perfil_cadena.json --role principal --mic "YOUR MIC" take.wav
+python scripts/voice_profile.py build personal/chain_profile.json --role lead --mic "YOUR MIC" take.wav
 ```
 
 Once installed, edit the `personal/` folder of the installed copy: updates keep that one. On claude.ai and Cowork, upload the ZIP again after a change.

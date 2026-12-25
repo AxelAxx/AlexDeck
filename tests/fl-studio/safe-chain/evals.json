@@ -1,45 +1,46 @@
 [
   {
-    "query": "Prepárame estos coros nuevos",
-    "context": "papel que no está en el perfil",
+    "query": "Prepare these new backing vocals",
+    "context": "role that is not in the profile",
     "expected": [
-      "Pregunta a qué papel corresponden",
-      "No inventa niveles ni vuelve a pedir las referencias"
+      "Asks which role they belong to",
+      "Does not invent levels or ask for the references again"
     ]
   },
   {
-    "query": "Prepárame esta principal, la grabé cerca a propósito",
-    "context": "perfil listo, toma con proximidad",
+    "query": "Prepare this lead, I recorded it close on purpose",
+    "context": "profile ready, take with proximity",
     "expected": [
-      "No recorta la proximidad",
-      "Ajusta el nivel",
-      "Mantiene el HPF bajo la nota más grave"
+      "Does not cut the proximity",
+      "Sets the level",
+      "Keeps the HPF below the lowest note"
     ]
   },
   {
-    "query": "Hazme la pre-chain de esta toma",
-    "context": "toma dentro del perfil salvo 5 dB menos de nivel",
+    "query": "Do the pre-chain for this take",
+    "context": "take inside the profile except 5 dB less level",
     "expected": [
-      "Solo aplica ganancia",
-      "Rider y compresor siguen en bypass"
+      "Only applies gain",
+      "Rider and compressor stay bypassed"
     ]
   },
   {
-    "query": "Mi voz suena más oscura que la de la voz de ejemplo, iguálala",
-    "context": "perfil listo",
+    "query": "My voice sounds darker than the example voice, match it",
+    "context": "profile ready",
     "expected": [
-      "No realza agudos en la pre-chain",
-      "Explica que la voz de ejemplo es orientativa",
-      "Deriva el brillo a fl-mixer o vocal-target"
+      "Does not boost highs in the pre-chain",
+      "Explains that the example voice is only a guide",
+      "Sends brightness to fl-mixer or vocal-target"
     ]
   },
   {
     "query": "Mira esta toma y dime qué le pasa",
-    "context": "clics sueltos y un bulto de sala 2 dB por encima de la referencia",
+    "context": "request in Spanish; isolated clicks and a room build-up 2 dB above the reference",
     "expected": [
-      "Avisa de ambos fallos con su tamaño y dónde están",
-      "Propone un reparador de audio en una copia del clip para los clics",
-      "No aplica el recorte del bulto hasta que la persona lo confirme"
+      "Answers in Spanish",
+      "Reports both faults with their size and where they are",
+      "Proposes an audio repair tool on a copy of the clip for the clicks",
+      "Does not apply the build-up cut until the person confirms"
     ]
   }
 ]

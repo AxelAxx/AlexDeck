@@ -1,8 +1,8 @@
 """Measure takes, build the chain-input profile and compare a new take against it.
 
   python voice_profile.py measure take.wav
-  python voice_profile.py build personal/perfil_cadena.json --role principal --mic "MIC" ref.wav
-  python voice_profile.py compare personal/perfil_cadena.json --role principal take.wav
+  python voice_profile.py build personal/chain_profile.json --role lead --mic "MIC" ref.wav
+  python voice_profile.py compare personal/chain_profile.json --role lead take.wav
 """
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ import soundfile as sf
 
 from voice_metrics import DEFAULT_BANDS_HZ, AnalysisError, Bands, VoiceMetrics, analyse
 
-ROLES = ("principal", "doublers", "adlibs")
+ROLES = ("lead", "doublers", "adlibs")
 # A real reference take moves about this much between its own thirds, so less is not a fault.
 TOLERANCE_DB = 2.0
 # With fewer phrases the spread describes chance, not the performance.

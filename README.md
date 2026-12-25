@@ -21,7 +21,7 @@
 
 Mix a voice with Claude: it asks about the song, prepares the take, looks for the sound and turns the knobs in FL. You listen and decide.
 
-**5 cards** · first version · skills in Spanish
+**5 cards** · first version · in English, answers in your language
 
 [See a song step by step](decks/fl-studio/README.md#a-song-in-six-steps) · [How it connects to FL over MCP](decks/fl-studio/README.md#how-claude-connects-to-fl-studio) · [Set it up](decks/fl-studio/README.md#setup)
 
@@ -49,7 +49,7 @@ This installs the cards for Claude Code, in `~/.claude/skills/`. It never replac
 
 ## Your data stays yours
 
-The cards are templates: you add your own values. What belongs to one person (a voice profile, plugin settings, a project's tracks) goes in a `personal/` folder that git ignores. Each card that needs one brings empty templates in `personal-ejemplo/`.
+The cards are templates: you add your own values. What belongs to one person (a voice profile, plugin settings, a project's tracks) goes in a `personal/` folder that git ignores. Each card that needs one brings empty templates in `personal-example/`.
 
 ## Add a deck
 

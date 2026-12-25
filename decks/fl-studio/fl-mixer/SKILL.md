@@ -1,69 +1,69 @@
 ---
 name: fl-mixer
-description: Conecta con FL Studio por el MCP fl-studio, lee el mixer y los plugins y mueve knobs en una copia del proyecto, con relectura, medida y deshacer. Usar cuando la persona pida conectar con FL, leer o ajustar su cadena vocal, el mixer o el master, o cuando otra skill de mezcla necesite leer o cambiar algo en FL.
+description: Connects to FL Studio through the fl-studio MCP, reads the mixer and the plugins and moves knobs on a copy of the project, with read-back, measurement and undo. Use when the person asks to connect to FL, to read or adjust their vocal chain, the mixer or the master, or when another mixing skill needs to read or change something in FL, in any language.
 ---
 
-# FL mixer: mezcla en FL Studio con el MCP
+# FL mixer: mixing in FL Studio over MCP
 
-Preparar la voz es de `safe-chain`; el carácter y las voces de referencia son de `vocal-target`. Esta skill pone la conexión, la lectura, los cambios y la medida.
+Preparing the voice belongs to `safe-chain`; character and reference voices belong to `vocal-target`. This skill provides the connection, the reading, the changes and the measurement.
 
-Responde siempre en español, directo y honesto. Trabaja con valores medidos, no con suposiciones.
+Always answer in the language the person writes in, directly and honestly. Work with measured values, not assumptions.
 
-## Entorno (Windows)
-Si existe `personal/`, léelo antes de empezar: ahí están la carpeta del MCP, el proyecto, las pistas y las reglas de mezcla. Si no existe, copia `personal-ejemplo/` a `personal/` y rellénalo con la persona. No inventes lo que falte.
+## Environment (Windows)
+If `personal/` exists, read it first: it holds the MCP folder, the project, the tracks and the mixing rules. If it does not exist, copy `personal-example/` to `personal/` and fill it in with the person. Do not make up what is missing.
 
-- MCP: flstudio-mcp 2.0.0 (commit 8abde80); su carpeta está en `personal/entorno.md`. Herramientas `mcp__remote-devices__fl-studio__*` (cárgalas con ToolSearch "fl-studio").
-- Si Claude Desktop es la versión de Microsoft Store: en su `claude_desktop_config.json` la entrada `fl-studio` debe tener `FLSTUDIO_MCP_TRANSPORT=daemon` (con `tcp` Claude Desktop se queda los puertos MIDI y no recibe nada). Necesita el daemon `scripts\start_daemon.bat` abierto **antes** de abrir Claude Desktop.
-- Parche local en `src\fl_studio_mcp\connection.py` (`fetch_all_pages`): se quitó `or not chunk` de la condición de "no forward progress", porque los VST tienen 4240 huecos de parámetros y las páginas vacías cortaban la lectura. Si se reinstala o actualiza el MCP, hay que volver a aplicarlo y reiniciar Claude Desktop.
-- loopMIDI con puertos `FLStudioMCP RX` y `FLStudioMCP TX`. Debe arrancar **antes** que FL.
-- MIDI Settings: Input RX (Controller type FLStudioMCP, port 42), Output TX (port 42). **En Output, `FLStudioMCP RX` NO debe tener puerto** (debe mostrar `---`): si lo tiene, FL responde por RX y `fl_ping` da NO_HEARTBEAT. Para quitarlo: seleccionar RX en Output y arrastrar el campo Port hacia abajo hasta `---`.
-- Las cadenas de texto de los valores llegan con un paso de retraso: relee con `fl_plugin_find_params` tras escribir.
-- Cada plugin pasa sus unidades a un valor normalizado a su manera. Mídelo una vez y apúntalo en `personal/entorno.md`.
+- MCP: flstudio-mcp 2.0.0 (commit 8abde80); its folder is in `personal/environment.md`. Tools `mcp__remote-devices__fl-studio__*` (load them with ToolSearch "fl-studio").
+- If Claude Desktop is the Microsoft Store version: in its `claude_desktop_config.json`, the `fl-studio` entry must have `FLSTUDIO_MCP_TRANSPORT=daemon` (with `tcp`, Claude Desktop keeps the MIDI ports and receives nothing). It needs the `scripts\start_daemon.bat` daemon open **before** Claude Desktop is opened.
+- Local patch in `src\fl_studio_mcp\connection.py` (`fetch_all_pages`): `or not chunk` was removed from the "no forward progress" condition, because VSTs have 4240 parameter slots and the empty pages cut the reading short. If the MCP is reinstalled or updated, apply it again and restart Claude Desktop.
+- loopMIDI with ports `FLStudioMCP RX` and `FLStudioMCP TX`. It must start **before** FL.
+- MIDI Settings: Input RX (Controller type FLStudioMCP, port 42), Output TX (port 42). **In Output, `FLStudioMCP RX` must NOT have a port** (it must show `---`): if it has one, FL answers through RX and `fl_ping` returns NO_HEARTBEAT. To remove it: select RX in Output and drag the Port field down to `---`.
+- The text strings of the values arrive one step late: read back with `fl_plugin_find_params` after writing.
+- Each plugin maps its units to a normalised value in its own way. Measure it once and write it down in `personal/environment.md`.
 
-## 1. Arranque: lo inicializas tú todo
-Al lanzar la skill, Claude deja el entorno listo sin que la persona abra nada. Solo acepta el permiso de control del ordenador (y el de administrador si Windows lo pide).
+## 1. Startup: you initialise everything
+When the skill starts, Claude gets the environment ready without the person opening anything. They only accept the computer control permission (and the administrator one if Windows asks).
 
-1. `fl_ping`. Si ya es READY, salta al punto 2 de esta guía.
-2. Carga la skill computer-use y pide acceso en **una sola petición** a: loopMIDI, Explorador de archivos y FL Studio.
-3. **loopMIDI:** ábrelo (`open_application`). Comprueba en su ventana que están `FLStudioMCP RX` y `FLStudioMCP TX`. Si faltan, escribe cada nombre en "New port-name" y pulsa +. Deja loopMIDI abierto (minimizado).
-4. **Daemon:** en el Explorador, ve a la carpeta del MCP, `scripts\`, y abre `start_daemon.bat` con doble clic. Deja su ventana abierta.
-   - Si muestra "MIDI bridge open" sin errores: correcto.
-   - Si muestra `WinError 10048`: ya había un daemon en marcha. Cierra esa ventana nueva y sigue; si luego `fl_ping` da NO_HEARTBEAT, ese daemon viejo tiene puertos antiguos (ver abajo).
-5. **FL Studio:** ábrelo **después** de loopMIDI. Si ya estaba abierto desde antes de que existieran los puertos, ciérralo y reábrelo. Carga el proyecto que haya dicho la persona (File → Open o recientes) y cierra cualquier aviso.
-6. Espera a que cargue y `fl_ping` otra vez.
-7. Si no es READY, actúa según `status`:
-   - **NO_HEARTBEAT:** primero revisa en FL → Options → MIDI Settings que en Output solo TX tenga el puerto 42 (RX con `---`). Después, View → Script output → pestaña FLStudioMCP → Reload script, y vuelve a hacer ping.
-   - **NO_HEARTBEAT persistente tras `WinError 10048`:** un proceso viejo del MCP retiene puertos antiguos. Hace falta cerrar Claude Desktop y FL y finalizar `fl-studio-mcp*.exe`, lo que corta este chat: pídeselo a la persona con pasos numerados.
-   - **FL_BUSY:** hay un diálogo abierto en FL; ciérralo.
-8. No reintentes en bucle. Un reintento tras cada arreglo; si falla dos veces, explica qué falta.
+1. `fl_ping`. If it is already READY, skip to section 2 of this guide.
+2. Load the computer-use skill and ask for access in **a single request** to: loopMIDI, File Explorer and FL Studio.
+3. **loopMIDI:** open it (`open_application`). Check in its window that `FLStudioMCP RX` and `FLStudioMCP TX` are there. If they are missing, type each name in "New port-name" and press +. Leave loopMIDI open (minimised).
+4. **Daemon:** in File Explorer, go to the MCP folder, `scripts\`, and double-click `start_daemon.bat`. Leave its window open.
+   - If it shows "MIDI bridge open" without errors: correct.
+   - If it shows `WinError 10048`: a daemon was already running. Close that new window and continue; if `fl_ping` then returns NO_HEARTBEAT, that old daemon holds old ports (see below).
+5. **FL Studio:** open it **after** loopMIDI. If it was already open from before the ports existed, close it and open it again. Load the project the person named (File → Open or recent files) and close any notice.
+6. Wait for it to load and run `fl_ping` again.
+7. If it is not READY, act according to `status`:
+   - **NO_HEARTBEAT:** first check in FL → Options → MIDI Settings that in Output only TX has port 42 (RX with `---`). Then, View → Script output → FLStudioMCP tab → Reload script, and ping again.
+   - **NO_HEARTBEAT that persists after `WinError 10048`:** an old MCP process holds old ports. Claude Desktop and FL have to be closed and `fl-studio-mcp*.exe` ended, which cuts this chat: ask the person to do it, with numbered steps.
+   - **FL_BUSY:** a dialog is open in FL; close it.
+8. Do not retry in a loop. One retry after each fix; if it fails twice, explain what is missing.
 
-## 2. Leer antes de tocar
+## 2. Read before touching
 - `fl_get_project_state`, `fl_get_mixer_state`, `fl_get_routing_all`.
-- En la pista de la voz y en los buses (cadena, bus de voces, envíos): `fl_plugin_list` y `fl_plugin_get_params` de cada plugin.
-- Registra la cadena real (pista, slot, plugin, valores clave) antes de cambiar nada.
+- On the voice track and the buses (chain, vocal bus, sends): `fl_plugin_list` and `fl_plugin_get_params` for each plugin.
+- Record the real chain (track, slot, plugin, key values) before changing anything.
 
-## 3. Cambiar
-- Trabaja siempre en una **copia** del proyecto que la persona haya indicado. No guardes el proyecto si no te lo pide.
-- Un plugin cada vez. Varios knobs del mismo plugin: `fl_plugin_set_params` (un solo deshacer). Valores en unidades reales: `fl_plugin_set_param_value`.
-- Fíate de la relectura (`verified`), no de lo que pediste. Si un parámetro no acepta el valor, díselo.
-- Deshacer: `fl_rollback_last_change` (misma sesión y proyecto). Avisa antes de usar `fl_undo`.
-- La API no puede cargar ni cambiar plugins ni exportar: hazlo con control del ordenador o pídeselo a la persona.
-- Gain staging coherente: si un cambio altera el nivel de salida de un plugin, compénsalo para que el siguiente reciba lo mismo.
+## 3. Change
+- Always work on a **copy** of the project the person indicated. Do not save the project unless they ask.
+- One plugin at a time. Several knobs of the same plugin: `fl_plugin_set_params` (a single undo). Values in real units: `fl_plugin_set_param_value`.
+- Trust the read-back (`verified`), not what you asked for. If a parameter does not accept the value, tell the person.
+- Undo: `fl_rollback_last_change` (same session and project). Warn before using `fl_undo`.
+- The API cannot load or replace plugins, or export: do it with computer control or ask the person.
+- Consistent gain staging: if a change alters a plugin's output level, compensate so that the next one receives the same.
 
-## 4. Medir (bucle capturar → medir → ajustar)
-Si hay una grabadora montada en el mixer, reproduce 15 a 30 s y lee el WAV que graba (vía preferida, **sin probar todavía**). Si no, exporta:
-1. Exporta: `Voces.wav` con plugins del master desactivados y voces en solo. Por control del ordenador (File → Export) o pidiéndoselo a la persona.
-2. Pasa el archivo al contenedor (device_stage_files si está en una carpeta conectada, o que la persona lo adjunte).
-3. Mide en Python: LUFS, balance de bandas relativo a 0,9–2 kHz, índice de sibilancia, mono. Compara con la referencia o con el objetivo acordado.
-4. Traduce la diferencia a cambios de knob concretos y aplícalos. Máximo 3 cambios por vuelta.
+## 4. Measure (capture → measure → adjust loop)
+If a recorder is mounted in the mixer, play 15 to 30 s and read the WAV it records (preferred route, **not tried yet**). Otherwise, export:
+1. Export `Vocals.wav` with the master plugins disabled and the vocals soloed. Through computer control (File → Export) or by asking the person.
+2. Bring the file into the container (device_stage_files if it is in a connected folder, or have the person attach it).
+3. Measure in Python: LUFS, band balance relative to 0.9–2 kHz, sibilance index, mono. Compare with the reference or the agreed target.
+4. Turn the difference into concrete knob changes and apply them. At most 3 changes per round.
 
-## 5. Reglas de mezcla
-Mandan las de `personal/entorno.md`. Si no hay:
-- La plantilla original no se toca; los sonidos nuevos van en copias con nombre propio.
-- Que se entienda la letra va por delante del volumen.
-- Para dar densidad, paralelo, nivelador y saturación antes que subir ratios.
-- El cuello de botella suele ser la captura y la sala: dilo si es el caso.
+## 5. Mixing rules
+Those in `personal/environment.md` rule. If there are none:
+- The original template is not touched; new sounds go on copies with their own name.
+- Understanding the lyrics comes before volume.
+- For density, use parallel, a leveller and saturation before raising ratios.
+- The bottleneck is usually the capture and the room: say so when that is the case.
 
-## 6. Al terminar
-- Resume en pocas líneas qué cambió (plugin, parámetro, antes → después) y qué midió.
-- Actualiza o crea el documento del tema en el proyecto de mezcla con los valores finales.
+## 6. When you finish
+- Sum up in a few lines what changed (plugin, parameter, before → after) and what was measured.
+- Update or create the song's document in the mixing project with the final values.

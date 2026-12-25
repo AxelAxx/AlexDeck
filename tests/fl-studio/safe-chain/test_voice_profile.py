@@ -35,7 +35,7 @@ def empty_profile():
 
 
 def profile_from(audio):
-    return vp.store_role(empty_profile(), "principal", vm.analyse(audio, RATE), "ref.wav", "test")
+    return vp.store_role(empty_profile(), "lead", vm.analyse(audio, RATE), "ref.wav", "test")
 
 
 @pytest.mark.parametrize("rate", [44100, 48000, 96000])
@@ -58,7 +58,7 @@ def test_phrases_and_spread_are_recovered():
 
 
 def test_gain_is_recovered_and_no_dynamics_are_suggested():
-    result = vp.compare(profile_from(sung([-12] * 8)), "principal", vm.analyse(sung([-18] * 8), RATE))
+    result = vp.compare(profile_from(sung([-12] * 8)), "lead", vm.analyse(sung([-18] * 8), RATE))
     assert result["trim_gain_db"] == pytest.approx(6.0, abs=0.1)
     assert not result["try_rider"] and not result["compressor_candidate"]
     assert all(abs(d) < 0.5 for b, d in result["band_difference_after_gain_db"].items() if b not in ("rumble", "low"))
@@ -66,26 +66,26 @@ def test_gain_is_recovered_and_no_dynamics_are_suggested():
 
 def test_uneven_phrases_ask_for_the_rider_not_the_compressor():
     take = vm.analyse(sung([-8, -20, -10, -22] * 2), RATE)
-    result = vp.compare(profile_from(sung([-12] * 8)), "principal", take)
+    result = vp.compare(profile_from(sung([-12] * 8)), "lead", take)
     assert result["try_rider"] and not result["compressor_candidate"]
 
 
 def test_moving_words_make_a_compressor_candidate():
     take = vm.analyse(sung([-12] * 8, wobble_db=12), RATE)
-    result = vp.compare(profile_from(sung([-12] * 8, wobble_db=4)), "principal", take)
+    result = vp.compare(profile_from(sung([-12] * 8, wobble_db=4)), "lead", take)
     assert result["compressor_candidate"] and not result["try_rider"]
 
 
 def test_dense_take_is_never_compressed():
     take = vm.analyse(sung([-12] * 8), RATE)
-    result = vp.compare(profile_from(sung([-12] * 8, wobble_db=12)), "principal", take)
+    result = vp.compare(profile_from(sung([-12] * 8, wobble_db=12)), "lead", take)
     assert not result["compressor_candidate"]
     assert any("do not compress" in note for note in result["notes"])
 
 
 def test_few_phrases_only_give_a_gain():
     take = vm.analyse(sung([-8, -24, -8]), RATE)
-    result = vp.compare(profile_from(sung([-12] * 8)), "principal", take)
+    result = vp.compare(profile_from(sung([-12] * 8)), "lead", take)
     assert not result["dynamics_reliable"] and not result["try_rider"]
 
 
@@ -110,11 +110,11 @@ def test_cli_refuses_pending_profile_then_builds_it(tmp_path):
         return subprocess.run([sys.executable, str(SCRIPTS / "voice_profile.py"), *map(str, args)],
                               capture_output=True, text=True)
 
-    pending = cli("compare", profile, audio, "--role", "principal")
+    pending = cli("compare", profile, audio, "--role", "lead")
     assert pending.returncode == 1 and "pending" in pending.stderr
-    assert cli("build", profile, audio, "--role", "principal", "--mic", "x").returncode == 0
-    assert cli("build", profile, audio, "--role", "principal", "--mic", "x").returncode == 1
-    same = cli("compare", profile, audio, "--role", "principal")
+    assert cli("build", profile, audio, "--role", "lead", "--mic", "x").returncode == 0
+    assert cli("build", profile, audio, "--role", "lead", "--mic", "x").returncode == 1
+    same = cli("compare", profile, audio, "--role", "lead")
     assert json.loads(same.stdout)["trim_gain_db"] == 0.0
 
 

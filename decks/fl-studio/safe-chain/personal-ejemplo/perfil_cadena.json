@@ -1,9 +1,0 @@
-{
-  "schema": 2,
-  "description": "Nivel y dinamica de las tomas con las que se ajusto la cadena. No es objetivo de tono.",
-  "roles": {
-    "principal": null,
-    "doublers": null,
-    "adlibs": null
-  }
-}

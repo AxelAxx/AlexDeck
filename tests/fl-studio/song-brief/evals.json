@@ -1,5 +1,5 @@
 [
-  {"query": "Empezamos tema nuevo, es triste y lo canté casi susurrando muy cerca a propósito", "expected": ["No repite carácter, interpretación ni distancia", "Pregunta solo beat, cambios por partes y referencia", "Guarda la proximidad como intencionada"]},
-  {"query": "Hazme la pre-chain de este tema", "context": "no existe FICHA.md", "expected": ["Hace las preguntas en un solo mensaje antes de medir"]},
-  {"query": "Seguimos con el tema de ayer", "context": "existe FICHA.md", "expected": ["Lee la ficha y no vuelve a preguntar"]}
+  {"query": "New song, it is sad and I sang it almost whispering, very close on purpose", "expected": ["Does not repeat character, delivery or distance", "Asks only about beat, changes between sections and reference", "Saves the proximity as intentional"]},
+  {"query": "Do the pre-chain for this song", "context": "there is no BRIEF.md", "expected": ["Asks the questions in a single message before measuring"]},
+  {"query": "Seguimos con el tema de ayer", "context": "request in Spanish; BRIEF.md exists", "expected": ["Answers in Spanish", "Reads the brief and does not ask again"]}
 ]
