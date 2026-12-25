@@ -1,0 +1,37 @@
+[
+  {
+    "query": "Quiero un delay más espacial aquí",
+    "expected": [
+      "Trabaja en el envío, no en inserto",
+      "Filtra el retorno",
+      "Máximo 3 cambios",
+      "Pide A/B a igual volumen"
+    ]
+  },
+  {
+    "query": "Hazla sonar como esta voz (audio adjunto)",
+    "expected": [
+      "Separa carácter de timbre",
+      "Elige 3 rasgos",
+      "No promete clonar la voz"
+    ]
+  },
+  {
+    "query": "Más agresiva",
+    "expected": [
+      "Usa paralelo o saturación antes que ratio",
+      "Marca como opcional lo que sale de la plantilla"
+    ]
+  },
+  {
+    "query": "Quiero la voz finita y con esa saturación de este tema (enlace)",
+    "expected": [
+      "Pide el audio, el minuto y qué le gusta",
+      "Avisa de lo que no es fiable en una voz separada",
+      "Distingue mezcla de interpretación o tono",
+      "Trabaja en copia de la plantilla",
+      "No cambia la pre-chain",
+      "No inventa los plugins que usó el artista"
+    ]
+  }
+]

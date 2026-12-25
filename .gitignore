@@ -1,0 +1,17 @@
+__pycache__/
+.pytest_cache/
+.env
+.env.*
+*.log
+# What belongs to one person: voice profile, plugin settings, own setup. Never in this repo.
+personal/
+# Voice takes and songs never go in git.
+*.wav
+*.flac
+*.mp3
+*.aif
+*.aiff
+*.m4a
+*.flp
+node_modules/
+.secaudit/

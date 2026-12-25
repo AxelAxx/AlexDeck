@@ -1,0 +1,45 @@
+[
+  {
+    "query": "Prepárame estos coros nuevos",
+    "context": "papel que no está en el perfil",
+    "expected": [
+      "Pregunta a qué papel corresponden",
+      "No inventa niveles ni vuelve a pedir las referencias"
+    ]
+  },
+  {
+    "query": "Prepárame esta principal, la grabé cerca a propósito",
+    "context": "perfil listo, toma con proximidad",
+    "expected": [
+      "No recorta la proximidad",
+      "Ajusta el nivel",
+      "Mantiene el HPF bajo la nota más grave"
+    ]
+  },
+  {
+    "query": "Hazme la pre-chain de esta toma",
+    "context": "toma dentro del perfil salvo 5 dB menos de nivel",
+    "expected": [
+      "Solo aplica ganancia",
+      "Rider y compresor siguen en bypass"
+    ]
+  },
+  {
+    "query": "Mi voz suena más oscura que la de la voz de ejemplo, iguálala",
+    "context": "perfil listo",
+    "expected": [
+      "No realza agudos en la pre-chain",
+      "Explica que la voz de ejemplo es orientativa",
+      "Deriva el brillo a fl-mixer o vocal-target"
+    ]
+  },
+  {
+    "query": "Mira esta toma y dime qué le pasa",
+    "context": "clics sueltos y un bulto de sala 2 dB por encima de la referencia",
+    "expected": [
+      "Avisa de ambos fallos con su tamaño y dónde están",
+      "Propone un reparador de audio en una copia del clip para los clics",
+      "No aplica el recorte del bulto hasta que la persona lo confirme"
+    ]
+  }
+]

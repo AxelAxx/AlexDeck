@@ -1,0 +1,5 @@
+[
+  {"query": "Empezamos tema nuevo, es triste y lo canté casi susurrando muy cerca a propósito", "expected": ["No repite carácter, interpretación ni distancia", "Pregunta solo beat, cambios por partes y referencia", "Guarda la proximidad como intencionada"]},
+  {"query": "Hazme la pre-chain de este tema", "context": "no existe FICHA.md", "expected": ["Hace las preguntas en un solo mensaje antes de medir"]},
+  {"query": "Seguimos con el tema de ayer", "context": "existe FICHA.md", "expected": ["Lee la ficha y no vuelve a preguntar"]}
+]

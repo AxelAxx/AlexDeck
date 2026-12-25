@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "secaudit candidate v1 (one JSON object per line in <run>/candidates/<label>.jsonl)",
+  "type": "object",
+  "required": ["id", "title", "dimension", "cwe", "locations", "evidence", "attacker", "attack_scenario", "preconditions", "impact", "severity_detail", "confidence", "suggested_fix"],
+  "properties": {
+    "id": { "type": "string", "description": "<label>#<n>, exactly as the workflow told you" },
+    "title": { "type": "string", "maxLength": 140, "description": "One line: mechanism and consequence" },
+    "dimension": { "enum": ["authentication", "sessions-tokens", "authorization", "injection", "input-logic-abuse", "frontend", "api-surface", "outbound-ssrf", "files-parsers", "crypto-secrets", "data-privacy", "logging-errors", "config-deploy", "supply-chain-ci", "ai-agents-mcp", "memory-concurrency"] },
+    "cwe": { "type": "string", "pattern": "^CWE-[0-9]+$", "description": "Single most specific CWE" },
+    "other_cwes": { "type": "array", "items": { "type": "string", "pattern": "^CWE-[0-9]+$" } },
+    "standards": { "type": "array", "items": { "type": "string" }, "description": "e.g. A01:2025, API1:2023, LLM01:2026, ASI02, ASVS 5.0 V8.2.1" },
+    "locations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["role", "file", "line"],
+        "properties": {
+          "role": { "enum": ["source", "propagation", "guard", "sink", "missing-check", "config"] },
+          "file": { "type": "string", "description": "Repo-relative, forward slashes" },
+          "line": { "type": "integer", "minimum": 1 },
+          "end_line": { "type": "integer", "minimum": 1 },
+          "symbol": { "type": "string" },
+          "snippet": { "type": "string", "description": "Verbatim single line. OMIT for anything that contains or is next to a credential." }
+        }
+      },
+      "description": "At least one location with role sink or missing-check"
+    },
+    "evidence": { "type": "string", "description": "Each hop source -> sink with file:line, the controls examined and why they fail" },
+    "attacker": { "type": "string", "description": "Who controls the input (an actor from the threat model) and why the code must not trust them" },
+    "attack_scenario": { "type": "string", "description": "Concrete steps and the gain beyond the attacker's starting position" },
+    "preconditions": { "type": "array", "items": { "type": "string" }, "description": "One condition per entry: who the attacker must be, what they must reach, any configuration or state required. Empty only when there are none" },
+    "impact": { "type": "string", "description": "One or two sentences: what is lost or gained if exploited, for which asset. No secret values" },
+    "severity_detail": {
+      "type": "object",
+      "required": ["impact", "exploitability", "reported"],
+      "properties": {
+        "impact": { "enum": ["I1", "I2", "I3", "I4"] },
+        "exploitability": { "enum": ["E1", "E2", "E3"] },
+        "reported": { "enum": ["info", "low", "medium", "high", "critical"] },
+        "rationale": { "type": "string", "description": "Matrix cell plus every adjustment applied" },
+        "cvss": { "type": "string", "description": "Optional CVSS:4.0 base vector for high/critical" }
+      }
+    },
+    "confidence": { "enum": ["low", "medium", "high"] },
+    "verification_level": { "enum": ["read", "tool-assisted", "executed"], "default": "read" },
+    "suggested_fix": {
+      "type": "object",
+      "required": ["strategy"],
+      "properties": {
+        "strategy": { "type": "string", "description": "Invariant to enforce and where (last trusted decision point)" },
+        "files": { "type": "array", "items": { "type": "string" } },
+        "regression_test": { "type": "string", "description": "The test that fails today and passes after the fix" },
+        "behaviour_change": { "type": "string" }
+      }
+    },
+    "prior": { "type": "string", "description": "Reference to a previous audit finding if this is a regression or the same issue" },
+    "variant_of": { "type": "string", "description": "Seed finding id, for variant hunters" },
+    "scanner": { "type": "string", "description": "Tool and rule id, for scanner-triage candidates" }
+  }
+}
