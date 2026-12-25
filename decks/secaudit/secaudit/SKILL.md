@@ -1,6 +1,6 @@
 ---
 name: secaudit
-description: Very thorough multi-agent security audit of the whole current repository (any language or stack), with an adversarial verifier panel per finding, a persistent audit record in the repo, and controlled test-first fixes after the user triages. Use when the user asks for a full, deep or "tocha" security audit, a security review of the entire codebase, a pentest-style code review, "auditoría de seguridad", "que no me hackeen la app", or types /secaudit. Not for reviewing a single diff or PR (use /security-review for that).
+description: Very thorough multi-agent security audit of the whole current repository (any language or stack), with an adversarial verifier panel per finding, a persistent audit record in the repo, and controlled test-first fixes after the user triages. Use when the user asks for a full or deep security audit, a security review of the entire codebase, a pentest-style code review, "make sure my app does not get hacked", in any language, or types /secaudit. Not for reviewing a single diff or PR (use /security-review for that).
 argument-hint: "[quick|standard|deep] [paths...] [--audit-only]"
 allowed-tools:
   - Read
